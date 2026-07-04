@@ -1,7 +1,20 @@
-const App = () => {
+import { Routes, Route } from "react-router-dom";
+import Login from "./pages/Login";
+import Register from "./pages/Register";
+import Dashboard from "./pages/Dashboard";
+import LearningPath from "./pages/LearningPath";
+import NotFound from "./pages/NotFound";
+
+function App() {
   return (
-    <>
-    <p> start project </p>
-    </>
-  )
+    <Routes>
+      <Route path="/" element={<Login />} />
+      <Route path="/register" element={<Register />} />
+      <Route path="/dashboard" element={<Dashboard />} />
+      <Route path="/learning-path" element={<LearningPath />} />
+      <Route path="*" element={<NotFound />} />
+    </Routes>
+  );
 }
+
+export default App;
